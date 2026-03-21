@@ -11,7 +11,7 @@ export const matches = pgTable('matches', {
     awayTeam: text('away_team').notNull(),
     status: matchStatusEnum('status').notNull().default('scheduled'),
     startTime: timestamp('start_time'),
-    endtime: timestamp('end_time'),
+    endTime: timestamp('end_time'),
     homeScore: integer('home_score').notNull().default(0),
     awayScore: integer('away_score').notNull().default(0),
     createdAt: timestamp('created_at').notNull().defaultNow(),
