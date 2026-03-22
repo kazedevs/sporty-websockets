@@ -13,8 +13,8 @@ matchRouter.get('/', async (req, res) => {
 
     if(!parsed.success) {
         return res.status(400).json({
-            message: "Invalid query parameters",
-            errors: parsed.error.errors,
+            error: "Invalid query parameters",
+            details: parsed.error.errors,
         });
     }
 
@@ -34,14 +34,15 @@ matchRouter.get('/', async (req, res) => {
 
 matchRouter.post('/', async (req, res) => {
     const parsed = createMatchSchema.safeParse(req.body);
-    const { data: {startTime, endTime, homeScore, awayScore} = {} } = parsed;
-
+    
     if(!parsed.success) {
         return res.status(400).json({
-            message: "Invalid request data",
-            errors: parsed.error.errors,
+            error: "Invalid request data",
+            details: parsed.error.errors,
         });
     }
+
+    const { data: {startTime, endTime, homeScore, awayScore} = {} } = parsed;
 
     try {
         const [event] = await db.insert(matches).values({
